@@ -92,13 +92,13 @@ const LoginPage = () => {
                 fontWeight: "normal",
               },
               "& .MuiInputLabel-root.Mui-focused": {
-                color: "#2e7dff", // pure black on focus
+                color: "#c747fd", // pure black on focus
               },
               "& .MuiOutlinedInput-root:hover fieldset": {
-                borderColor: "#2e7dff",
+                borderColor: "#c747fd",
               },
               "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                borderColor: "#2e7dff",
+                borderColor: "#c747fd",
                 boxShadow: "none",
               },
             }}
@@ -116,13 +116,13 @@ const LoginPage = () => {
                 fontWeight: "normal",
               },
               "& .MuiInputLabel-root.Mui-focused": {
-                color: "#2e7dff", // pure black on focus
+                color: "#c747fd", // pure black on focus
               },
               "& .MuiOutlinedInput-root:hover fieldset": {
-                borderColor: "#2e7dff",
+                borderColor: "#c747fd",
               },
               "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                borderColor: "#2e7dff",
+                borderColor: "#c747fd",
                 boxShadow: "none",
               },
             }}
@@ -133,13 +133,13 @@ const LoginPage = () => {
             sx={{
               mt: 3,
               backgroundColor: "#ffffff",
-              color: "#2e7dff",
-              border: "2px solid #2e7dff",
+              color: "#c747fd",
+              border: "2px solid #c747fd",
               fontWeight: "bold",
               "&:hover": {
-                backgroundColor: "#2e7dff",
+                backgroundColor: "#c747fd",
                 color: "#ffffff",
-                border: "2px solid #2e7dff",
+                border: "2px solid #c747fd",
               },
             }}
             onClick={handleLogin}

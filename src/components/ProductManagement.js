@@ -59,9 +59,8 @@ const ProductManagement = () => {
     variants: [],
     variantColors: [],
     variantSizes: [],
-    imageBase64: null, // from backend
-    imageFile: null, // new upload
-    content: [],
+    imageBase64: null,
+    imageFile: null,
   });
   const [isProductDialogOpen, setProductDialogOpen] = useState(false);
   const [dialogMode, setDialogMode] = useState("view");
@@ -69,6 +68,7 @@ const ProductManagement = () => {
   const token = localStorage.getItem("authToken");
   const navigate = useNavigate();
   const [memberships, setMemberships] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     axios
@@ -80,6 +80,7 @@ const ProductManagement = () => {
   }, []);
 
   const fetchProducts = () => {
+    setLoading(true);
     axios
       .get("http://localhost:8090/products/all", {
         headers: { Authorization: `Bearer ${token}` },
@@ -89,7 +90,10 @@ const ProductManagement = () => {
       })
       .catch((err) => {
         console.error("Product fetch error:", err);
-        setProducts([]); // keep it array
+        setProducts([]); // ke it array
+      })
+      .finally(() => {
+        setLoading(false); // stop loader always
       });
   };
 
@@ -157,6 +161,12 @@ const ProductManagement = () => {
       if (selectedProduct.imageFile) {
         formData.append("image", selectedProduct.imageFile);
       }
+
+      selectedProduct.content.forEach((c, index) => {
+        if (c.file) {
+          formData.append(`files_${index}`, c.file);
+        }
+      });
 
       axios
         .post("http://localhost:8090/products/create", formData, {
@@ -304,6 +314,7 @@ const ProductManagement = () => {
           premium: false,
           downloadable: false,
           active: true,
+          file: null,
         },
       ],
     });
@@ -383,115 +394,119 @@ const ProductManagement = () => {
       </Paper>
 
       {/* Products Table */}
-      <TableContainer component={Paper}>
-        <Table size="small">
-          <TableHead>
-            <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
-              <TableCell>
-                <strong>ID</strong>
-              </TableCell>
-              <TableCell>
-                <strong>Name</strong>
-              </TableCell>
-              {/* <TableCell>
+      {loading ? (
+        <Typography>Loading...</Typography>
+      ) : (
+        <TableContainer component={Paper}>
+          <Table size="small">
+            <TableHead>
+              <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
+                <TableCell>
+                  <strong>ID</strong>
+                </TableCell>
+                <TableCell>
+                  <strong>Name</strong>
+                </TableCell>
+                {/* <TableCell>
                 <strong>Price</strong>
               </TableCell> */}
 
-              {/* <TableCell>
+                {/* <TableCell>
                 <strong>Category</strong>
               </TableCell> */}
 
-              <TableCell>
-                <strong>Status</strong>
-              </TableCell>
-              <TableCell>
-                <strong>Created Date</strong>
-              </TableCell>
-              <TableCell>
-                <strong>Actions</strong>
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {filteredProducts.length > 0 ? (
-              filteredProducts.map((product) => (
-                <TableRow key={product.id} hover>
-                  <TableCell>{product.id}</TableCell>
-                  <TableCell>{product.name}</TableCell>
-                  {/* <TableCell>₹{product.price}</TableCell> */}
-
-                  {/* <TableCell>{getCategoryName(product.categoryId)}</TableCell> */}
-
-                  <TableCell>
-                    <Chip
-                      label={product.isActive == true ? "Active" : "Inactive"}
-                      color={product.isActive == true ? "success" : "default"}
-                      size="small"
-                    />
-                  </TableCell>
-                  <TableCell>
-                    {new Date(product.createdAt).toLocaleString("en-IN", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
-                  </TableCell>
-                  <TableCell>
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      color="info"
-                      onClick={() => {
-                        setDialogMode("view");
-                        setSelectedProduct(product);
-                        setProductDialogOpen(true);
-                      }}
-                      sx={{ mr: 1, mb: { xs: 1, sm: 0 } }}
-                    >
-                      View
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      color="primary"
-                      onClick={() => {
-                        setDialogMode("update");
-                        setSelectedProduct({
-                          ...product,
-                          // isActive:
-                          //   product.isActive === true ||
-                          //   product.isActive === "Y"
-                          //     ? "Y"
-                          //     : "N",
-                        });
-                        setProductDialogOpen(true);
-                      }}
-                      sx={{ mr: 1, mb: { xs: 1, sm: 0 } }}
-                    >
-                      Edit
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      color="error"
-                      onClick={() => handleDeleteProduct(product.id)}
-                    >
-                      Delete
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell colSpan={8} align="center">
-                  <Typography variant="body1" color="text.secondary">
-                    No products found
-                  </Typography>
+                <TableCell>
+                  <strong>Status</strong>
+                </TableCell>
+                <TableCell>
+                  <strong>Created Date</strong>
+                </TableCell>
+                <TableCell>
+                  <strong>Actions</strong>
                 </TableCell>
               </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </TableContainer>
+            </TableHead>
+            <TableBody>
+              {filteredProducts.length > 0 ? (
+                filteredProducts.map((product) => (
+                  <TableRow key={product.id} hover>
+                    <TableCell>{product.id}</TableCell>
+                    <TableCell>{product.name}</TableCell>
+                    {/* <TableCell>₹{product.price}</TableCell> */}
+
+                    {/* <TableCell>{getCategoryName(product.categoryId)}</TableCell> */}
+
+                    <TableCell>
+                      <Chip
+                        label={product.isActive == true ? "Active" : "Inactive"}
+                        color={product.isActive == true ? "success" : "default"}
+                        size="small"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      {new Date(product.createdAt).toLocaleString("en-IN", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        color="info"
+                        onClick={() => {
+                          setDialogMode("view");
+                          setSelectedProduct(product);
+                          setProductDialogOpen(true);
+                        }}
+                        sx={{ mr: 1, mb: { xs: 1, sm: 0 } }}
+                      >
+                        View
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        color="primary"
+                        onClick={() => {
+                          setDialogMode("update");
+                          setSelectedProduct({
+                            ...product,
+                            // isActive:
+                            //   product.isActive === true ||
+                            //   product.isActive === "Y"
+                            //     ? "Y"
+                            //     : "N",
+                          });
+                          setProductDialogOpen(true);
+                        }}
+                        sx={{ mr: 1, mb: { xs: 1, sm: 0 } }}
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        color="error"
+                        onClick={() => handleDeleteProduct(product.id)}
+                      >
+                        Delete
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={8} align="center">
+                    <Typography variant="body1" color="text.secondary">
+                      No products found
+                    </Typography>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
 
       {/* Product Dialog */}
       <Dialog
@@ -696,7 +711,7 @@ const ProductManagement = () => {
                     <TextField
                       label="File URL"
                       value={c.fileUrl}
-                      disabled={dialogMode === "view"}
+                      disabled // disable if file is uploaded
                       onChange={(e) =>
                         updateContent(index, "fileUrl", e.target.value)
                       }
@@ -722,12 +737,104 @@ const ProductManagement = () => {
                       label="Sequence Order"
                       type="number"
                       value={c.sequenceOrder}
-                      disabled={dialogMode === "view"}
+                      disabled
                       onChange={(e) =>
                         updateContent(index, "sequenceOrder", e.target.value)
                       }
                       size="small"
                     />
+
+                    {/* <input
+                      type="file"
+                      accept="video/*,application/pdf"
+                      disabled={dialogMode === "view"}
+                      onChange={(e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+
+                        console.log("Selected:", file.name);
+                        updateContent(index, "file", file);
+                      }}
+                    /> */}
+
+                    <Box sx={{ mt: 2 }}>
+                      {/* Existing File Preview */}
+                      {c.fileUrl && (
+                        <Box sx={{ mb: 1 }}>
+                          {c.fileType === "VIDEO" ? (
+                            <video
+                              src={`http://localhost:8090/${c.fileUrl}`}
+                              controls
+                              style={{
+                                width: "100%",
+                                maxHeight: 200,
+                                borderRadius: 8,
+                              }}
+                            />
+                          ) : (
+                            <a
+                              href={`http://localhost:8090/${c.fileUrl}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              View PDF
+                            </a>
+                          )}
+                        </Box>
+                      )}
+
+                      {/* Upload / Replace */}
+                      <Button
+                        variant="outlined"
+                        component="label"
+                        disabled={dialogMode === "view"}
+                        size="small"
+                      >
+                        {c.fileUrl ? "Update File" : "Upload File"}
+                        <input
+                          type="file"
+                          hidden
+                          accept="video/*,application/pdf"
+                          onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (!file) return;
+
+                            console.log("Selected:", file.name);
+
+                            updateContent(index, "file", file); //  store new file
+                          }}
+                        />
+                      </Button>
+
+                      {/*Delete */}
+                      {c.fileUrl && (
+                        <Button
+                          color="error"
+                          variant="outlined"
+                          size="small"
+                          sx={{ ml: 1 }}
+                          disabled={dialogMode === "view"}
+                          onClick={() => {
+                            if (window.confirm("Delete this file?")) {
+                              updateContent(index, "fileUrl", ""); // remove existing
+                              updateContent(index, "file", null); // remove new file
+                            }
+                          }}
+                        >
+                          Delete
+                        </Button>
+                      )}
+
+                      {/* Show selected new file */}
+                      {c.file && (
+                        <Typography
+                          variant="caption"
+                          sx={{ display: "block", mt: 1 }}
+                        >
+                          New file: {c.file.name}
+                        </Typography>
+                      )}
+                    </Box>
                   </Box>
                   {/* Access level and options */}
 

@@ -33,7 +33,8 @@ const ContentWatchPage = () => {
       {/* VIDEO */}
       {fileType === "VIDEO" && (
         <video
-          src={fileUrl}
+          // src={fileUrl}
+          src={`http://localhost:8090/${fileUrl}`}
           controls
           controlsList="nodownload noremoteplayback"
           disablePictureInPicture

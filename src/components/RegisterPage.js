@@ -196,13 +196,13 @@ const RegisterPage = () => {
               fontWeight: "normal",
             },
             "& .MuiInputLabel-root.Mui-focused": {
-              color: "#2e7dff", // pure black on focus
+              color: "#c747fd", // pure black on focus
             },
             "& .MuiOutlinedInput-root:hover fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
             },
             "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
               boxShadow: "none",
             },
           }}
@@ -220,13 +220,13 @@ const RegisterPage = () => {
               fontWeight: "normal",
             },
             "& .MuiInputLabel-root.Mui-focused": {
-              color: "#2e7dff", // pure black on focus
+              color: "#c747fd", // pure black on focus
             },
             "& .MuiOutlinedInput-root:hover fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
             },
             "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
               boxShadow: "none",
             },
           }}
@@ -245,13 +245,38 @@ const RegisterPage = () => {
               fontWeight: "normal",
             },
             "& .MuiInputLabel-root.Mui-focused": {
-              color: "#2e7dff", // pure black on focus
+              color: "#c747fd", // pure black on focus
             },
             "& .MuiOutlinedInput-root:hover fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
             },
             "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
+              boxShadow: "none",
+            },
+          }}
+        />
+        <TextField
+          label="Password"
+          name="password"
+          type="password"
+          fullWidth
+          margin="normal"
+          value={form.password}
+          onChange={handleChange}
+          sx={{
+            "& .MuiInputLabel-root": {
+              color: "rgba(0, 0, 0, 0.6)", // subtle grayish black like placeholder
+              fontWeight: "normal",
+            },
+            "& .MuiInputLabel-root.Mui-focused": {
+              color: "#c747fd", // pure black on focus
+            },
+            "& .MuiOutlinedInput-root:hover fieldset": {
+              borderColor: "#c747fd",
+            },
+            "& .MuiOutlinedInput-root.Mui-focused fieldset": {
+              borderColor: "#c747fd",
               boxShadow: "none",
             },
           }}
@@ -272,13 +297,13 @@ const RegisterPage = () => {
               fontWeight: "normal",
             },
             "& .MuiInputLabel-root.Mui-focused": {
-              color: "#2e7dff", // pure black on focus
+              color: "#c747fd", // pure black on focus
             },
             "& .MuiOutlinedInput-root:hover fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
             },
             "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-              borderColor: "#2e7dff",
+              borderColor: "#c747fd",
               boxShadow: "none",
             },
           }}
@@ -298,32 +323,6 @@ const RegisterPage = () => {
           </Button>
         )}
 
-        <TextField
-          label="Password"
-          name="password"
-          type="password"
-          fullWidth
-          margin="normal"
-          value={form.password}
-          onChange={handleChange}
-          sx={{
-            "& .MuiInputLabel-root": {
-              color: "rgba(0, 0, 0, 0.6)", // subtle grayish black like placeholder
-              fontWeight: "normal",
-            },
-            "& .MuiInputLabel-root.Mui-focused": {
-              color: "#2e7dff", // pure black on focus
-            },
-            "& .MuiOutlinedInput-root:hover fieldset": {
-              borderColor: "#2e7dff",
-            },
-            "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-              borderColor: "#2e7dff",
-              boxShadow: "none",
-            },
-          }}
-        />
-
         {!otpSent && (
           <Button
             fullWidth
@@ -331,19 +330,19 @@ const RegisterPage = () => {
             sx={{
               mt: 3,
               backgroundColor: "#ffffff",
-              color: "#2e7dff",
-              border: "2px solid #2e7dff",
+              color: "#c747fd",
+              border: "2px solid #c747fd",
               fontWeight: "bold",
               "&:hover": {
-                backgroundColor: "#2e7dff",
+                backgroundColor: "#c747fd",
                 color: "#ffffff",
-                border: "2px solid #2e7dff",
+                border: "2px solid #c747fd",
               },
             }}
             onClick={handleInitialRegister}
             disabled={loading}
           >
-            {loading ? "Sending OTP..." : "Register & Send OTP"}
+            {loading ? "Sending OTP..." : "Send OTP"}
           </Button>
         )}
 
@@ -362,13 +361,13 @@ const RegisterPage = () => {
                   fontWeight: "normal",
                 },
                 "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#2e7dff", // pure black on focus
+                  color: "#c747fd", // pure black on focus
                 },
                 "& .MuiOutlinedInput-root:hover fieldset": {
-                  borderColor: "#2e7dff",
+                  borderColor: "#c747fd",
                 },
                 "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                  borderColor: "#2e7dff",
+                  borderColor: "#c747fd",
                   boxShadow: "none",
                 },
               }}
@@ -381,21 +380,19 @@ const RegisterPage = () => {
                 sx={{
                   mt: 3,
                   backgroundColor: "#ffffff",
-                  color: "#2e7dff",
-                  border: "2px solid #2e7dff",
+                  color: "#c747fd",
+                  border: "2px solid #c747fd",
                   fontWeight: "bold",
                   "&:hover": {
-                    backgroundColor: "#2e7dff",
+                    backgroundColor: "#c747fd",
                     color: "#ffffff",
-                    border: "2px solid #2e7dff",
+                    border: "2px solid #c747fd",
                   },
                 }}
                 onClick={verifyOtp}
                 disabled={loading}
               >
-                {loading
-                  ? "Verifying..."
-                  : "Verify OTP & Complete Registration"}
+                {loading ? "Verifying..." : "Verify OTP"}
               </Button>
             )}
           </>

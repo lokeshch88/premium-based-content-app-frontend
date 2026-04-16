@@ -14,6 +14,9 @@ import {
   Select,
   MenuItem,
   useTheme,
+  Checkbox,
+  ListItemText,
+  OutlinedInput,
 } from "@mui/material";
 import axios from "axios";
 
@@ -23,6 +26,8 @@ const HomeCheck = () => {
 
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [sortBy, setSortBy] = useState("");
+
+  const [categories, setCategories] = useState([]);
 
   const navigate = useNavigate();
   const theme = useTheme();
@@ -39,14 +44,14 @@ const HomeCheck = () => {
   }, []);
 
   // Fetch categories
-  // useEffect(() => {
-  //   axios
-  //     .get("http://localhost:8090/category/get-all")
-  //     .then((res) => {
-  //       if (Array.isArray(res.data)) setCategories(res.data);
-  //     })
-  //     .catch((err) => console.error("Error fetching categories:", err));
-  // }, []);
+  useEffect(() => {
+    axios
+      .get("http://localhost:8090/category/get-all")
+      .then((res) => {
+        if (Array.isArray(res.data)) setCategories(res.data);
+      })
+      .catch((err) => console.error("Error fetching categories:", err));
+  }, []);
 
   // Combined Filter + Sort
   useEffect(() => {
@@ -80,6 +85,14 @@ const HomeCheck = () => {
     return text.length > maxLength
       ? text.substring(0, maxLength) + "..."
       : text;
+  };
+
+  // Category filter change
+  const handleCategoryChange = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setSelectedCategories(typeof value === "string" ? value.split(",") : value);
   };
 
   return (
@@ -116,7 +129,7 @@ const HomeCheck = () => {
         }}
       >
         {/* Category Filter */}
-        {/* <Box
+        <Box
           sx={{
             width: 260,
             p: 1,
@@ -150,7 +163,7 @@ const HomeCheck = () => {
               ))}
             </Select>
           </FormControl>
-        </Box> */}
+        </Box>
 
         {/* Sort */}
         <Box
